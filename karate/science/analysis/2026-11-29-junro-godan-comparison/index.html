@@ -14,27 +14,27 @@
 </div></div>
 <main>
 <h1 id="junro-godan-ns-vs-dm">Junro Godan — NS vs DM</h1>
-<p>Two public performances of <strong>Junro Godan</strong>, a JKS kata. <strong>NS (A)</strong> is the performance by Nagaki Shinji, 5 Dan. <strong>DM (B)</strong> is the second performance. Both clips were recorded from a single camera and reconstructed with <strong>RGB MoCap</strong> into 3D skeletons; this page compares how the two performances move, not who is “better”.</p>
+<p>Two public performances of <strong>Junro Godan</strong>, a JKS kata. <strong>NS</strong> is the performance by Nagaki Shinji, 5 Dan. <strong>DM</strong> is the second performance. Both clips were recorded from a single camera and reconstructed with <strong>RGB MoCap</strong> into 3D skeletons; this page compares how the two performances move, not who is “better”.</p>
 <p>The source videos are embedded below. The quantitative method, definitions, data-quality notes and confidence ratings are in <a href="#appendix-a-method-data-and-confidence">Appendix A</a>; the full metric table is in <a href="#appendix-b-metric-table">Appendix B</a>.</p>
 <section class="videos" aria-label="Source performances">
   <div class="video-grid">
     <figure class="video-card">
       <div class="video-frame">
         <iframe src="https://www.youtube.com/embed/v54P2mag5Dk?rel=0"
-                title="NS (A) — Junro Godan" loading="lazy"
+                title="NS — Junro Godan" loading="lazy"
                 allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                 referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
       </div>
-      <figcaption><span class="pill">NS (A)</span> Nagaki Shinji, 5 Dan · <a href="https://www.youtube.com/watch?v=v54P2mag5Dk" target="_blank" rel="noopener">YouTube source</a></figcaption>
+      <figcaption><span class="pill">NS</span> Nagaki Shinji, 5 Dan · <a href="https://www.youtube.com/watch?v=v54P2mag5Dk" target="_blank" rel="noopener">YouTube source</a></figcaption>
     </figure>
     <figure class="video-card">
       <div class="video-frame">
         <iframe src="https://www.youtube.com/embed/iK4lb_89Ej4?rel=0"
-                title="DM (B) — Junro Godan" loading="lazy"
+                title="DM — Junro Godan" loading="lazy"
                 allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                 referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
       </div>
-      <figcaption><span class="pill">DM (B)</span> Junro Godan (JKS kata) · <a href="https://www.youtube.com/watch?v=iK4lb_89Ej4" target="_blank" rel="noopener">YouTube source</a></figcaption>
+      <figcaption><span class="pill">DM</span> Junro Godan (JKS kata) · <a href="https://www.youtube.com/watch?v=iK4lb_89Ej4" target="_blank" rel="noopener">YouTube source</a></figcaption>
     </figure>
   </div>
 </section>
@@ -45,8 +45,8 @@
 <div class="table-wrap"><table>
 <thead><tr>
 <th>Metric</th>
-<th class="num">NS (A)</th>
-<th class="num">DM (B)</th>
+<th class="num">NS</th>
+<th class="num">DM</th>
 <th class="num">DM vs NS</th>
 </tr></thead><tbody>
 <tr>
@@ -563,7 +563,7 @@
 <hr>
 <h2 id="appendix-a-method-data-and-confidence">Appendix A — Method, data and confidence</h2>
 <h3 id="sources">Sources</h3>
-<ul><li><strong>NS (A):</strong> <code>Junro Godan performed by Nagaki Shinji 5 Dan JKS 4-v54P2mag5Dk.mov</code> — 640×480, 29.97 fps, 71.4 s. SHA-256 <code>d5c9ffabf7630523f1556550074f852d5347df041ee32c968a6d300ce7926408</code>.</li><li><strong>DM (B):</strong> <code>Junro Godan (JKS Kata) [iK4lb_89Ej4].mp4</code> — 626×360, 30 fps, 58.0 s. SHA-256 <code>ba25e171ef81d26d01e008746b216b1d73d8cc7c575db60afae7f9ad072dba91</code>.</li><li>YouTube sources: <a href="https://www.youtube.com/watch?v=v54P2mag5Dk" target="_blank" rel="noopener">NS</a>, <a href="https://www.youtube.com/watch?v=iK4lb_89Ej4" target="_blank" rel="noopener">DM</a>.</li></ul>
+<ul><li><strong>NS:</strong> <code>Junro Godan performed by Nagaki Shinji 5 Dan JKS 4-v54P2mag5Dk.mov</code> — 640×480, 29.97 fps, 71.4 s. SHA-256 <code>d5c9ffabf7630523f1556550074f852d5347df041ee32c968a6d300ce7926408</code>.</li><li><strong>DM:</strong> <code>Junro Godan (JKS Kata) [iK4lb_89Ej4].mp4</code> — 626×360, 30 fps, 58.0 s. SHA-256 <code>ba25e171ef81d26d01e008746b216b1d73d8cc7c575db60afae7f9ad072dba91</code>.</li><li>YouTube sources: <a href="https://www.youtube.com/watch?v=v54P2mag5Dk" target="_blank" rel="noopener">NS</a>, <a href="https://www.youtube.com/watch?v=iK4lb_89Ej4" target="_blank" rel="noopener">DM</a>.</li></ul>
 <h3 id="pipeline">Pipeline</h3>
 <p>Both clips were run through the same RGB MoCap stages:</p>
 <p><strong>prepare → track → GVHMR → PVA → HTD-Refine → FootMR → HandFlow → motion correction → BVH export.</strong></p>
@@ -607,8 +607,8 @@
 <thead><tr>
 <th>Category</th>
 <th>Metric</th>
-<th class="num">NS (A)</th>
-<th class="num">DM (B)</th>
+<th class="num">NS</th>
+<th class="num">DM</th>
 <th class="num">DM vs NS</th>
 <th>Confidence</th>
 </tr></thead><tbody>
