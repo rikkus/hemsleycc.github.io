@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Tick Lab · Collision playground</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <div class="brand">
+          <svg width="48" height="44" viewBox="0 0 48 44" aria-hidden="true">
+            <g stroke="#181925" stroke-width="3" stroke-linecap="round">
+              <path d="M4 16h9M1 24h10M6 32h6" />
+              <g transform="rotate(14 30 22)">
+                <rect x="15" y="7" width="29" height="30" rx="6" fill="#ff715a" />
+                <path d="M24 17v3m10-3v3m-10 5q5 7 10 0" fill="none" />
+              </g>
+            </g></svg
+          >Tick Lab
+        </div>
+        <nav>
+          <button id="sound"></button><button id="help" data-icon="help">How it works</button>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="stage">
+        <div class="intro">
+          <div class="eyebrow">
+            <span id="number"></span><span class="slash">/</span><span id="level"></span>
+          </div>
+          <h1 id="title"></h1>
+        </div>
+        <div class="panel player">
+          <div class="screen">
+            <canvas width="1600" height="880" aria-label="Animated collision experiment"></canvas>
+            <div class="hud"><span id="status"></span><span id="counter"></span></div>
+            <div id="notice" role="alert"></div>
+          </div>
+          <div class="controls">
+            <button id="play" class="primary"></button
+            ><button id="reset" data-icon="reset" title="Restart (R)" aria-label="Restart"></button
+            ><button
+              id="step"
+              data-icon="step"
+              title="Advance one tick (right arrow)"
+              aria-label="Advance one tick"
+            ></button>
+            <div class="speeds" aria-label="Playback speed">
+              <button data-speed=".01">0.01×</button><button data-speed=".1">0.1×</button
+              ><button data-speed=".5">0.5×</button><button data-speed="1">1×</button>
+            </div>
+            <button id="trails" data-icon="trail" aria-pressed="true">Trails</button>
+          </div>
+        </div>
+        <section class="panel inspector">
+          <div class="row">
+            <h2>Inside a tick</h2>
+            <button id="replay" data-icon="rewind">Inspect impact</button>
+          </div>
+          <p id="detail"></p>
+          <div class="track">
+            <div id="marks"></div>
+            <input
+              type="range"
+              id="time"
+              min="0"
+              max="10000"
+              value="0"
+              aria-label="Time within impact tick"
+            />
+          </div>
+          <div class="ends"><span>0 ms</span><span id="position"></span><span id="end"></span></div>
+          <button id="first">Jump to first impact</button
+          ><label
+            ><input id="ghost" type="checkbox" /> Show where objects would end up without a
+            collision</label
+          >
+        </section>
+      </section>
+      <aside>
+        <div class="row library">
+          <h2>Experiments</h2>
+          <button id="tour" aria-pressed="false" title="Cycle through all experiments">
+            Auto-play <i></i>
+          </button>
+        </div>
+        <div id="scenes"></div>
+        <section class="panel settings">
+          <div class="row">
+            <h2>Physics</h2>
+            <button id="defaults">Restore</button>
+          </div>
+          <label
+            >Gravity <output id="g"></output
+            ><input type="range" id="gravity" min="0" max="1600" step="10"
+          /></label>
+          <label
+            >Bounciness <output id="e"></output
+            ><input type="range" id="bounce" step="0.5" min="0" max="100"
+          /></label>
+          <label
+            >Tick rate
+            <select id="rate">
+              <option>5</option>
+              <option>10</option>
+              <option selected>30</option>
+              <option>60</option>
+            </select></label
+          >
+        </section>
+      </aside>
+    </main>
+    <dialog>
+      <form method="dialog"><button aria-label="Close">×</button></form>
+      <h2>Between two ticks</h2>
+      <p>
+        This is continuous collision detection. Each tick, Tick Lab predicts the first instant two
+        surfaces touch, advances to that instant, changes their velocities, then repeats for the
+        time left over.
+      </p>
+      <p>
+        Try <b>Thin wall</b> at 30 ticks per second. Choose <b>Jump to first impact</b> and drag the
+        timeline. Each orange mark is a contact. Turn on the dashed outlines to see the predicted
+        end positions if the tick had no impacts. An overlap check there can miss the wall entirely.
+      </p>
+      <p>
+        Circles and upright boxes bounce without friction or spin. Gravity bends their paths. Very
+        slow impacts settle, and the engine estimates support forces for touching objects. Sliding
+        contacts and simultaneous impacts are approximate.
+      </p>
+      <p>
+        Auto-play advances through all seven scenes. Selecting one turns off the tour and loops that
+        scene. Space pauses or resumes, → advances one tick, and R restarts. Changing physics
+        restarts the experiment. The tick rate is measured in ticks per simulated second.
+      </p>
+    </dialog>
+    <script src="engine.js"></script>
+    <script src="scenes.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
